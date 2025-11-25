@@ -1,0 +1,181 @@
+/* Notification Center Styling */
+
+.notification-center {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 9999;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.notification {
+  background: white;
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  animation: slideInRight 0.3s ease-out;
+  border-left: 4px solid #667eea;
+  max-height: 100px;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(400px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideOutRight {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(400px);
+  }
+}
+
+.notification.removing {
+  animation: slideOutRight 0.3s ease-out forwards;
+}
+
+.notification-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.notification-icon {
+  font-size: 20px;
+  font-weight: 700;
+  min-width: 24px;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.notification-message {
+  font-size: 14px;
+  font-weight: 500;
+  color: #2d3748;
+  word-break: break-word;
+  line-height: 1.4;
+}
+
+.notification-close {
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: #a0aec0;
+  cursor: pointer;
+  padding: 0;
+  min-width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease;
+  flex-shrink: 0;
+}
+
+.notification-close:hover {
+  color: #718096;
+}
+
+/* Notification Type Styles */
+.notification-success {
+  border-left-color: #48bb78;
+  background: #f0fff4;
+}
+
+.notification-success .notification-icon {
+  color: #48bb78;
+}
+
+.notification-error {
+  border-left-color: #f56565;
+  background: #fff5f5;
+}
+
+.notification-error .notification-icon {
+  color: #f56565;
+}
+
+.notification-warning {
+  border-left-color: #ed8936;
+  background: #fffaf0;
+}
+
+.notification-warning .notification-icon {
+  color: #ed8936;
+}
+
+.notification-info {
+  border-left-color: #4299e1;
+  background: #ebf8ff;
+}
+
+.notification-info .notification-icon {
+  color: #4299e1;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .notification-center {
+    left: 12px;
+    right: 12px;
+    max-width: none;
+    top: 12px;
+  }
+
+  .notification {
+    padding: 14px 12px;
+  }
+
+  .notification-message {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .notification-center {
+    left: 8px;
+    right: 8px;
+    top: 8px;
+    gap: 8px;
+  }
+
+  .notification {
+    padding: 12px 10px;
+  }
+
+  .notification-icon {
+    font-size: 18px;
+    min-width: 20px;
+  }
+
+  .notification-message {
+    font-size: 12px;
+  }
+
+  .notification-close {
+    min-width: 24px;
+    height: 24px;
+    font-size: 20px;
+  }
+}

@@ -1,0 +1,508 @@
+/* Attendance/Mark Attendance Styling */
+
+.attendance-container {
+  width: 100%;
+  padding: 24px;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  min-height: 100vh;
+}
+
+.attendance-header {
+  margin-bottom: 32px;
+}
+
+.attendance-header h1 {
+  font-size: 32px;
+  color: #2d3748;
+  margin: 0;
+  font-weight: 700;
+}
+
+.header-subtitle {
+  color: #718096;
+  margin: 8px 0 0 0;
+  font-size: 14px;
+}
+
+/* Alert Messages */
+.alert {
+  padding: 14px 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.alert-error {
+  background-color: #fed7d7;
+  color: #c53030;
+  border: 1px solid #fc8181;
+}
+
+.alert-success {
+  background-color: #c6f6d5;
+  color: #22543d;
+  border: 1px solid #9ae6b4;
+}
+
+.alert-icon {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* Attendance Grid */
+.attendance-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+/* Time Display Card */
+.time-display-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.time-widget-large {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 40px 32px;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(102, 126, 234, 0.3);
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.time-large {
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 12px;
+  font-family: 'Courier New', monospace;
+}
+
+.date-large {
+  font-size: 16px;
+  opacity: 0.95;
+  margin-bottom: 16px;
+  letter-spacing: 0.5px;
+}
+
+.day-info {
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 14px;
+}
+
+.day-info p {
+  margin: 0;
+  opacity: 0.9;
+}
+
+/* Status Cards */
+.status-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.status-item {
+  background: white;
+  padding: 16px 20px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  border-left: 4px solid #e2e8f0;
+}
+
+.status-item.active {
+  background: linear-gradient(135deg, #c6f6d5 0%, #9ae6b4 100%);
+  border-left-color: #22543d;
+}
+
+.status-item.inactive {
+  opacity: 0.6;
+}
+
+.status-item:hover {
+  transform: translateX(4px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.status-icon {
+  font-size: 24px;
+  line-height: 1;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f7fafc;
+  border-radius: 8px;
+  color: #667eea;
+  font-weight: bold;
+}
+
+.status-item.active .status-icon {
+  background: rgba(34, 84, 61, 0.1);
+  color: #22543d;
+}
+
+.status-text {
+  flex: 1;
+}
+
+.status-label {
+  font-size: 12px;
+  color: #718096;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0;
+}
+
+.status-time {
+  font-size: 16px;
+  font-weight: 700;
+  color: #2d3748;
+  margin: 4px 0 0 0;
+}
+
+.status-item.active .status-time {
+  color: #22543d;
+}
+
+/* Action Cards */
+.action-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.action-card {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  border: 2px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+}
+
+.action-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+.check-in-card {
+  border-top: 4px solid #48bb78;
+}
+
+.check-out-card {
+  border-top: 4px solid #ed8936;
+}
+
+.card-header {
+  padding: 20px 24px;
+  background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.card-icon {
+  font-size: 32px;
+  line-height: 1;
+}
+
+.card-header h2 {
+  font-size: 18px;
+  color: #2d3748;
+  margin: 0;
+  font-weight: 700;
+}
+
+.card-body {
+  padding: 24px;
+  flex: 1;
+}
+
+.card-desc {
+  font-size: 14px;
+  color: #718096;
+  margin: 0 0 16px 0;
+  line-height: 1.6;
+}
+
+.card-details {
+  padding: 12px;
+  background: #f7fafc;
+  border-radius: 8px;
+  border-left: 3px solid #667eea;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+}
+
+.checked-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #22543d;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.check-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  background: #48bb78;
+  color: white;
+  border-radius: 50%;
+  font-weight: 700;
+}
+
+.not-checked {
+  color: #a0aec0;
+  font-size: 14px;
+  margin: 0;
+  font-weight: 500;
+}
+
+/* Action Buttons */
+.btn-action {
+  width: 100%;
+  padding: 14px 24px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn-check-in {
+  background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+  color: white;
+}
+
+.btn-check-in:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(72, 187, 120, 0.3);
+}
+
+.btn-check-out {
+  background: linear-gradient(135deg, #ed8936 0%, #dd6b20 100%);
+  color: white;
+}
+
+.btn-check-out:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(237, 137, 54, 0.3);
+}
+
+.btn-action:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-action.completed {
+  background: linear-gradient(135deg, #cbd5e0 0%, #a0aec0 100%);
+  color: white;
+}
+
+.btn-action span:first-child {
+  font-size: 18px;
+}
+
+.spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: white;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Working Hours Card */
+.working-hours-card {
+  background: white;
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  border: 2px solid #667eea;
+}
+
+.working-hours-card h3 {
+  font-size: 18px;
+  color: #2d3748;
+  margin: 0 0 16px 0;
+  font-weight: 700;
+}
+
+.hours-display {
+  display: flex;
+  gap: 24px;
+}
+
+.hours-item {
+  flex: 1;
+  padding: 20px;
+  background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+  border-radius: 12px;
+  text-align: center;
+  border: 2px dashed #667eea;
+}
+
+.hours-label {
+  display: block;
+  font-size: 12px;
+  color: #718096;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+
+.hours-value {
+  display: block;
+  font-size: 28px;
+  font-weight: 700;
+  color: #667eea;
+  font-family: 'Courier New', monospace;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .attendance-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .attendance-container {
+    padding: 12px;
+  }
+
+  .attendance-header h1 {
+    font-size: 24px;
+  }
+
+  .time-large {
+    font-size: 40px;
+  }
+
+  .action-card {
+    flex-direction: column;
+  }
+
+  .card-header {
+    flex-direction: row;
+    padding: 16px;
+  }
+
+  .card-body {
+    padding: 16px;
+  }
+
+  .hours-display {
+    flex-direction: column;
+  }
+
+  .btn-action {
+    padding: 12px 16px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .time-large {
+    font-size: 32px;
+  }
+
+  .date-large {
+    font-size: 12px;
+  }
+
+  .status-item {
+    padding: 12px 16px;
+    gap: 12px;
+  }
+
+  .status-icon {
+    width: 32px;
+    height: 32px;
+    font-size: 18px;
+  }
+
+  .card-header h2 {
+    font-size: 16px;
+  }
+
+  .card-icon {
+    font-size: 24px;
+  }
+
+  .btn-action {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+
+  .working-hours-card {
+    padding: 16px;
+  }
+
+  .hours-item {
+    padding: 12px;
+  }
+
+  .hours-value {
+    font-size: 20px;
+  }
+}
